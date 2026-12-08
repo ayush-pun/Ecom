@@ -2,6 +2,7 @@ package com.ayush.SpringEcom.controller;
 
 import com.ayush.SpringEcom.model.Product;
 import com.ayush.SpringEcom.service.ProductService;
+import org.hibernate.loader.ast.spi.MultiIdEntityLoader;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -24,6 +25,7 @@ public class ProductController {
         return new ResponseEntity<>(productService.getAllProducts(), HttpStatus.OK);
     }
 
+    //the "/Product" response type declares that the resposnse data will be of type Product
     @GetMapping("/products/{id}")
     public ResponseEntity<Product> getProductById(@PathVariable int id){
         Product product = productService.getProductById(id);
@@ -49,13 +51,25 @@ public class ProductController {
     public ResponseEntity<?> addProduct(@RequestPart Product product, @RequestPart MultipartFile imageFile){
         Product savedProduct = null;
         try{
-            savedProduct = productService.addProduct(product, imageFile);
+            savedProduct = productService.addOrupdateProduct(product, imageFile);
             return new ResponseEntity<>(savedProduct,HttpStatus.CREATED);
         }catch (IOException e){
             return new ResponseEntity<>(e.getMessage(),HttpStatus.INTERNAL_SERVER_ERROR);
         }
-
     }
+
+    //the ? declares that the response can be of two types and it is not fixed
+    @PutMapping("/product/{id}")
+    public ResponseEntity<?> updateProduct(@PathVariable int id,@RequestPart Product product, @RequestPart MultipartFile imageFile){
+        Product updatedProduct = null;
+        try{
+            updatedProduct = productService.addOrupdateProduct(product, imageFile);
+            return new ResponseEntity<>("Updated", HttpStatus.OK);
+        }catch (IOException e){
+            return new ResponseEntity<>(e.getMessage(),HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
 
 
 }

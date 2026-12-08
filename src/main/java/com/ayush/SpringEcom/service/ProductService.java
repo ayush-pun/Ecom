@@ -23,7 +23,7 @@ public class ProductService {
         return productRepo.findById(id).orElse(new Product(-1));
     }
 
-    public Product addProduct(Product product, MultipartFile imageFile) throws IOException {
+    public Product addOrupdateProduct(Product product, MultipartFile imageFile) throws IOException {
         product.setImageName(imageFile.getOriginalFilename());
         product.setImageDataType(imageFile.getContentType());
         product.setImageData(imageFile.getBytes());
