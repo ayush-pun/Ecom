@@ -26,7 +26,7 @@ public class ProductController {
     }
 
     //the "/Product" response type declares that the resposnse data will be of type Product
-    @GetMapping("/products/{id}")
+    @GetMapping("/product/{id}")
     public ResponseEntity<Product> getProductById(@PathVariable int id){
         Product product = productService.getProductById(id);
         if (product.getId()>0){
@@ -70,6 +70,15 @@ public class ProductController {
         }
     }
 
-
+    @DeleteMapping("/product/{id}")
+    public ResponseEntity<String> deleteProduct(@PathVariable int id){
+        Product product = productService.getProductById(id);
+        if (product != null){
+            productService.deleteProduct(id);
+            return new ResponseEntity<>("product deleted",HttpStatus.OK);
+        }else{
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
 
 }
