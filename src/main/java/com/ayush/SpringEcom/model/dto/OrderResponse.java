@@ -3,7 +3,7 @@ package com.ayush.SpringEcom.model.dto;
 import java.time.LocalDate;
 import java.util.List;
 
-public record orderResponse(
+public record OrderResponse(
         String orderId,
         String customerId,
         String email,
